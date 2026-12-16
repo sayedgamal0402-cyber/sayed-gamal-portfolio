@@ -56,6 +56,7 @@ h1 em,h2 em{color:var(--glow);font-style:italic}
   <div class="cap low" data-a="0.34" data-b="0.44">
     <div class="k">Stop 1 · Flask, Supabase</div>
     <p>Spreadsheets nobody could audit became board-ready reports and locked periods.</p>
+    <p style="margin-top:14px"><a href="case-study.html" style="color:var(--glow);font-weight:600">Inside the system →</a></p>
   </div>
   <div class="cap low" data-a="0.46" data-b="0.56">
     <div class="k">Stop 2 · Next.js, Supabase</div>
@@ -73,7 +74,7 @@ h1 em,h2 em{color:var(--glow);font-style:italic}
     <div class="k">Your turn</div>
     <h2>Bring me <em>your workflow.</em></h2>
     <a class="big" href="mailto:sayedgamal0402@gmail.com">sayedgamal0402@gmail.com</a>
-    <div class="links"><a href="https://wa.me/201068144682">WhatsApp</a><a href="https://www.linkedin.com/in/sayed-gamal-8024b8223">LinkedIn</a><a href="https://github.com/sayedgamal0402-cyber">GitHub</a><a href="https://sayed-gamal-portfolio.vercel.app/resume.pdf">Résumé</a></div>
+    <div class="links"><a href="https://wa.me/201068144682">WhatsApp</a><a href="https://www.linkedin.com/in/sayed-gamal-8024b8223">LinkedIn</a><a href="https://github.com/sayedgamal0402-cyber">GitHub</a><a href="case-study.html">Case study</a><a href="https://sayed-gamal-portfolio.vercel.app/resume.pdf">Résumé</a></div>
   </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -114,6 +115,24 @@ h1 em,h2 em{color:var(--glow);font-style:italic}
   // panels
   var data=[["Al-Boraq Accounts","Flask · Supabase"],["Call Center System","Next.js · Supabase"],["WhatsApp Platform","WhatsApp Business API"],["BORAQ SYSTEM 2026","Streamlit · Sheets"]];
   var panels=[];
+  function shotTex(src,label,sub){
+    var c=document.createElement('canvas');c.width=640;c.height=400;var g=c.getContext('2d');
+    g.fillStyle='#080e26';g.fillRect(0,0,640,400);
+    var t=new THREE.CanvasTexture(c);
+    var img=new Image();
+    img.onload=function(){
+      var ih=326, r=Math.max(640/img.width, ih/img.height), w=img.width*r, h=img.height*r;
+      g.save();g.beginPath();g.rect(0,0,640,ih);g.clip();
+      g.drawImage(img,(640-w)/2,(ih-h)/2,w,h);g.restore();
+      g.fillStyle='#080e26';g.fillRect(0,ih,640,400-ih);
+      g.strokeStyle='#4da3ff';g.lineWidth=4;g.strokeRect(6,6,628,388);
+      g.fillStyle='#eaf1ff';g.font='400 26px "Instrument Serif",Georgia,serif';g.fillText('Al-Boraq Accounts',24,362);
+      g.fillStyle='#8fa0c4';g.font='600 15px Figtree,sans-serif';g.fillText(label,24,386);
+      g.fillStyle='#4da3ff';g.font='600 15px Figtree,sans-serif';g.textAlign='right';g.fillText(sub,616,386);g.textAlign='left';
+      t.needsUpdate=true;
+    };
+    img.src=src;return t;
+  }
   function tex(t,s,n){
     var c=document.createElement('canvas');c.width=640;c.height=400;var g=c.getContext('2d');
     g.fillStyle='rgba(8,14,38,.92)';g.fillRect(0,0,640,400);
@@ -127,7 +146,8 @@ h1 em,h2 em{color:var(--glow);font-style:italic}
     return new THREE.CanvasTexture(c);
   }
   data.forEach(function(d,i){
-    var mat=new THREE.MeshBasicMaterial({map:tex(d[0],d[1],i+1),transparent:true,opacity:0,fog:false});
+    var map = i===0 ? shotTex('shots/reports-dashboard.png','STOP 1','Flask · Supabase') : tex(d[0],d[1],i+1);
+    var mat=new THREE.MeshBasicMaterial({map:map,transparent:true,opacity:0,fog:false});
     var m=new THREE.Mesh(new THREE.PlaneGeometry(4,2.5),mat);
     m.userData={z:-6-6*i,side:i%2?-1:1};scene.add(m);panels.push(m);
   });
