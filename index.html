@@ -61,7 +61,7 @@ h1 em,h2 em{color:var(--glow);font-style:italic}
     <p style="margin-top:14px"><a href="case-study.html" style="color:var(--glow);font-weight:600">Inside the system →</a></p>
   </div>
   <div class="cap low" data-a="0.46" data-b="0.56">
-    <div class="k">Stop 2 · Next.js, Supabase</div>
+    <div class="k">Stop 2 · Flask, Supabase</div>
     <p>Manual follow-up became donors flagged before they lapse.</p>
   </div>
   <div class="cap low" data-a="0.58" data-b="0.68">
@@ -115,9 +115,9 @@ h1 em,h2 em{color:var(--glow);font-style:italic}
   cube.add(core);scene.add(cube);
 
   // panels
-  var data=[["Accounting System","Flask · Supabase"],["Call Center System","Next.js · Supabase"],["WhatsApp Platform","WhatsApp Business API"],["Sheets System","Streamlit · Sheets"]];
+  var data=[["Accounting System","Flask · Supabase"],["Call Center System","Flask · Supabase"],["WhatsApp Platform","WhatsApp Business API"],["Sheets System","Streamlit · Sheets"]];
   var panels=[];
-  function shotTex(src,label,sub){
+  function shotTex(src,title,label,sub){
     var c=document.createElement('canvas');c.width=640;c.height=400;var g=c.getContext('2d');
     g.fillStyle='#080e26';g.fillRect(0,0,640,400);
     var t=new THREE.CanvasTexture(c);
@@ -128,7 +128,7 @@ h1 em,h2 em{color:var(--glow);font-style:italic}
       g.drawImage(img,(640-w)/2,(ih-h)/2,w,h);g.restore();
       g.fillStyle='#080e26';g.fillRect(0,ih,640,400-ih);
       g.strokeStyle='#4da3ff';g.lineWidth=4;g.strokeRect(6,6,628,388);
-      g.fillStyle='#eaf1ff';g.font='400 26px "Instrument Serif",Georgia,serif';g.fillText('Accounting System',24,362);
+      g.fillStyle='#eaf1ff';g.font='400 26px "Instrument Serif",Georgia,serif';g.fillText(title,24,362);
       g.fillStyle='#8fa0c4';g.font='600 15px Figtree,sans-serif';g.fillText(label,24,386);
       g.fillStyle='#4da3ff';g.font='600 15px Figtree,sans-serif';g.textAlign='right';g.fillText(sub,616,386);g.textAlign='left';
       t.needsUpdate=true;
@@ -148,7 +148,9 @@ h1 em,h2 em{color:var(--glow);font-style:italic}
     return new THREE.CanvasTexture(c);
   }
   data.forEach(function(d,i){
-    var map = i===0 ? shotTex('shots/reports-dashboard.png','STOP 1','Flask · Supabase') : tex(d[0],d[1],i+1);
+    var map = i===0 ? shotTex('shots/reports-dashboard.png','Accounting System','STOP 1','Flask · Supabase')
+          : i===1 ? shotTex('shots/callcenter-calls.png','Call Center System','STOP 2','Flask · Supabase')
+          : tex(d[0],d[1],i+1);
     var mat=new THREE.MeshBasicMaterial({map:map,transparent:true,opacity:0,fog:false});
     var m=new THREE.Mesh(new THREE.PlaneGeometry(4,2.5),mat);
     m.userData={z:-6-6*i,side:i%2?-1:1};scene.add(m);panels.push(m);

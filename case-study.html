@@ -18,6 +18,9 @@ figure{margin:44px 0 0}
 figure img{display:block;width:100%;height:auto;border:1px solid rgba(77,163,255,.35);border-radius:14px;box-shadow:0 24px 70px rgba(0,0,0,.5)}
 figcaption{margin-top:10px;color:var(--mute);font-size:.92rem}
 .back{display:inline-block;margin-bottom:26px;color:var(--mute)}
+h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(1.9rem,4.4vw,3rem);margin:8px 0 14px;line-height:1.04}
+h2 em{color:var(--glow);font-style:italic}
+.sec{margin:92px 0 0;padding-top:34px;border-top:1px solid rgba(77,163,255,.18)}
 </style>
 </head>
 <body>
@@ -25,10 +28,19 @@ figcaption{margin-top:10px;color:var(--mute);font-size:.92rem}
   <a class="back" href="index.html">← back to the portfolio</a>
   <div class="k">Case study · Flask · Supabase</div>
   <h1>Accounting System, <em>inside the system.</em></h1>
-  <p>The accounting system I designed and built for a charity: donation sheets, treasury, grants, purchases and the reports the board reads. Everything below runs on seeded demo data.</p>
+  <p>The accounting system I designed and built for a charity: donation sheets, treasury, grants, purchases, the reports the board reads, and the call centre that feeds it. Everything below runs on seeded demo data.</p>
   <figure><img src="shots/reports-dashboard.png" alt="Reports dashboard"><figcaption>The reports dashboard: net vs gross donations, donor count, spending, sources, and the year in one view.</figcaption></figure>
   <figure><img src="shots/bank-sheet.png" alt="Bank sheet"><figcaption>The bank sheet: every donation row, with KPI cards for gross, net and bank reconciliation.</figcaption></figure>
   <figure><img src="shots/fund-balances.png" alt="Fund balances"><figcaption>Fund balances: carried + income − spending per fund, with the current balance on top.</figcaption></figure>
+
+  <div class="sec">
+    <div class="k">Call centre · same system</div>
+    <h2>The phone line, <em>on the same rails.</em></h2>
+    <p>The call centre lives inside the same build, so a donation taken over the phone is in the ledger the same day. Agents log every call with its topic and outcome, the donations they take sit as drafts until a second person approves them, and the analysis shows where the line is losing people.</p>
+  </div>
+  <figure><img src="shots/callcenter-calls.png" alt="Call log"><figcaption>The call log: every inbound and outbound call with its topic, whether it was answered, and the note the agent leaves behind.</figcaption></figure>
+  <figure><img src="shots/callcenter-entries.png" alt="Call-centre donations"><figcaption>Donations taken by the call centre, waiting on a second pair of eyes: nothing reaches the accounts until it is approved.</figcaption></figure>
+  <figure><img src="shots/callcenter-analytics.png" alt="Call analysis"><figcaption>Call-log analysis: answer rate, missed calls, busiest hours and the people still waiting on a callback.</figcaption></figure>
 </div>
 </body>
 </html>
